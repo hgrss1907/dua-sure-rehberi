@@ -2,230 +2,322 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Dua ve Sure Dünyam</title>
 
 <style>
 :root{
-    --green:#3f7d65;
-    --dark:#2f654f;
-    --cream:#fffaf0;
-    --mint:#e9f7ef;
-    --blue:#eaf3ff;
-    --yellow:#fff1b8;
-    --pink:#fff0f3;
-    --text:#263238;
-    --border:#dce8df;
+--green:#3f7d65;
+--dark:#2f654f;
+--cream:#fffaf0;
+--mint:#e9f7ef;
+--blue:#eaf3ff;
+--yellow:#fff1b8;
+--pink:#fff0f3;
+--purple:#eee7ff;
+--text:#263238;
+--border:#dce8df;
+--white:#ffffff;
 }
 
 *{box-sizing:border-box}
 
 body{
-    margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:var(--cream);
-    color:var(--text);
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--cream);
+color:var(--text);
+transition:.25s;
 }
 
 header{
-    background:linear-gradient(180deg,#4d9277,#3f7d65);
-    color:white;
-    text-align:center;
-    padding:28px 18px 30px;
-    border-bottom-left-radius:32px;
-    border-bottom-right-radius:32px;
+background:linear-gradient(180deg,#4d9277,#3f7d65);
+color:white;
+text-align:center;
+padding:28px 16px 30px;
+border-radius:0 0 32px 32px;
 }
 
-.logo{
-    font-size:42px;
-}
+.logo{font-size:44px}
 
 header h1{
-    margin:4px 0 0;
-    font-size:30px;
-    line-height:1.2;
+margin:4px 0;
+font-size:29px;
 }
 
 header p{
-    margin:9px 0 0;
-    font-size:17px;
+margin:8px 0 0;
+font-size:16px;
 }
 
 .container{
-    max-width:720px;
-    margin:auto;
-    padding:22px 16px 40px;
+max-width:720px;
+margin:auto;
+padding:20px 15px 45px;
 }
 
 .welcome{
-    background:white;
-    border:2px solid var(--border);
-    border-radius:24px;
-    padding:18px;
-    margin-bottom:18px;
-    text-align:center;
+background:white;
+border:2px solid var(--border);
+border-radius:24px;
+padding:17px;
+text-align:center;
+margin-bottom:15px;
 }
 
 .welcome strong{
-    font-size:20px;
-    color:var(--dark);
+font-size:20px;
+color:var(--dark);
 }
 
 .welcome p{
-    margin:7px 0 0;
-    font-size:16px;
-    line-height:1.5;
+margin:7px 0 0;
+line-height:1.5;
 }
 
-.main-button{
-    width:100%;
-    border:0;
-    border-radius:24px;
-    padding:19px 20px;
-    margin:10px 0;
-    font-size:21px;
-    font-weight:800;
-    color:var(--text);
-    cursor:pointer;
-    min-height:68px;
-    display:flex;
-    align-items:center;
-    gap:13px;
-    box-shadow:0 5px 14px rgba(49,101,79,.10);
+.tools{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-bottom:12px;
+}
+
+.tool{
+border:0;
+border-radius:17px;
+min-height:50px;
+padding:10px;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+color:var(--text);
+}
+
+.search{background:var(--yellow)}
+.fav{background:var(--pink)}
+.learn{background:var(--mint)}
+.dark{background:var(--blue)}
+
+.quiz{
+background:var(--purple);
+grid-column:1/-1;
+}
+
+.searchPanel{
+display:none;
+background:white;
+border:2px solid var(--border);
+border-radius:20px;
+padding:13px;
+margin-bottom:13px;
+}
+
+.searchPanel input{
+width:100%;
+padding:13px;
+border:2px solid var(--border);
+border-radius:13px;
+font-size:16px;
+outline:0;
+}
+
+.main{
+width:100%;
+border:0;
+border-radius:24px;
+min-height:68px;
+padding:18px;
+margin:8px 0;
+font-size:21px;
+font-weight:800;
+display:flex;
+align-items:center;
+gap:12px;
+cursor:pointer;
+color:var(--text);
+box-shadow:0 5px 13px rgba(0,0,0,.07);
 }
 
 .dua{background:var(--mint)}
 .sure{background:var(--blue)}
 
-.icon{font-size:30px}
-
-.arrow{
-    margin-left:auto;
-    font-size:24px;
-    color:var(--dark);
+.main .arrow{
+margin-left:auto;
+font-size:24px;
 }
 
 .list{
-    display:none;
-    padding:2px 2px 8px;
+display:none;
+padding:2px;
 }
 
 .item{
-    width:100%;
-    border:2px solid var(--border);
-    background:white;
-    border-radius:18px;
-    padding:16px;
-    margin:8px 0;
-    font-size:18px;
-    font-weight:700;
-    text-align:left;
-    cursor:pointer;
-    min-height:58px;
-    color:var(--text);
-}
-
-.item:active{
-    transform:scale(.99);
+width:100%;
+min-height:57px;
+border:2px solid var(--border);
+border-radius:17px;
+background:white;
+padding:14px;
+margin:7px 0;
+text-align:left;
+font-size:17px;
+font-weight:700;
+color:var(--text);
+cursor:pointer;
 }
 
 .content{
-    display:none;
-    background:white;
-    border:2px solid var(--border);
-    border-radius:24px;
-    padding:21px;
-    margin-top:16px;
-    box-shadow:0 5px 14px rgba(0,0,0,.06);
+display:none;
+background:white;
+border:2px solid var(--border);
+border-radius:24px;
+padding:20px;
+margin-top:15px;
+box-shadow:0 5px 14px rgba(0,0,0,.06);
 }
 
 .back{
-    border:0;
-    background:var(--yellow);
-    border-radius:14px;
-    padding:11px 14px;
-    font-size:16px;
-    font-weight:800;
-    color:var(--text);
-    cursor:pointer;
+border:0;
+background:var(--yellow);
+border-radius:13px;
+padding:10px 13px;
+font-weight:800;
+font-size:15px;
+cursor:pointer;
 }
 
 .content h2{
-    font-size:25px;
-    margin:18px 0 8px;
-    color:var(--dark);
+color:var(--dark);
+font-size:25px;
+margin:17px 0 10px;
 }
 
 .label{
-    display:inline-block;
-    border-radius:12px;
-    padding:7px 11px;
-    font-weight:800;
-    font-size:15px;
-    margin-top:8px;
+display:inline-block;
+padding:7px 10px;
+border-radius:11px;
+font-size:14px;
+font-weight:800;
 }
 
-.reading-label{background:var(--blue)}
-.meal-label{background:var(--mint)}
+.readingLabel{background:var(--blue)}
+.mealLabel{background:var(--mint)}
 
 .reading{
-    font-size:21px;
-    line-height:1.85;
-    margin:12px 0 22px;
+font-size:21px;
+line-height:1.85;
+margin:11px 0 20px;
 }
 
 .meal{
-    font-size:18px;
-    line-height:1.75;
-    margin-top:10px;
+font-size:18px;
+line-height:1.75;
+margin-top:10px;
 }
 
 .ayah{
-    padding:0 0 15px;
-    margin:0 0 15px;
-    border-bottom:1px solid var(--border);
+padding:0 0 14px;
+margin-bottom:14px;
+border-bottom:1px solid var(--border);
 }
 
-.number{
-    color:var(--green);
-    font-weight:800;
+.num{
+color:var(--green);
+font-weight:800;
+}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin:13px 0;
+}
+
+.action{
+border:0;
+border-radius:14px;
+padding:13px 8px;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+}
+
+.listen{background:var(--yellow)}
+.favorite{background:var(--pink)}
+.learned{background:var(--mint)}
+.stop{background:var(--blue)}
+.full{grid-column:1/-1}
+
+.audioBox{
+margin:12px 0;
+}
+
+.audioBox audio{
+width:100%;
 }
 
 .reference{
-    margin-top:18px;
-    padding:13px;
-    border-radius:15px;
-    background:var(--pink);
-    font-size:14px;
-    line-height:1.5;
+margin-top:16px;
+padding:12px;
+border-radius:14px;
+background:var(--pink);
+font-size:13px;
+line-height:1.5;
 }
 
 .loading{
-    text-align:center;
-    padding:25px;
-    color:var(--dark);
-    font-size:17px;
+text-align:center;
+padding:25px;
+color:var(--dark);
 }
 
 .error{
-    background:var(--pink);
-    padding:15px;
-    border-radius:15px;
-    line-height:1.5;
+padding:15px;
+background:var(--pink);
+border-radius:14px;
+line-height:1.5;
 }
 
 .note{
-    margin-top:20px;
-    padding:14px;
-    border-radius:15px;
-    background:var(--pink);
-    font-size:14px;
-    line-height:1.5;
+margin-top:18px;
+padding:13px;
+background:var(--pink);
+border-radius:15px;
+font-size:13px;
+line-height:1.5;
+}
+
+.quizAnswer{
+width:100%;
+padding:14px;
+margin:6px 0;
+border:2px solid var(--border);
+border-radius:14px;
+background:white;
+text-align:left;
+font-size:17px;
+font-weight:700;
+}
+
+.darkMode{
+--cream:#17221e;
+--text:#f4f7f5;
+--border:#40564b;
+}
+
+.darkMode .welcome,
+.darkMode .content,
+.darkMode .item,
+.darkMode .searchPanel,
+.darkMode .searchPanel input,
+.darkMode .quizAnswer{
+background:#24332d;
+color:#f4f7f5;
 }
 
 @media(max-width:420px){
-    header h1{font-size:27px}
-    .reading{font-size:20px}
+header h1{font-size:27px}
+.reading{font-size:20px}
 }
 </style>
 </head>
@@ -233,80 +325,110 @@ header p{
 <body>
 
 <header>
-    <div class="logo">🌙📖</div>
-    <h1>Dua ve Sure Dünyam</h1>
-    <p>Güzel duaları ve sureleri birlikte öğrenelim!</p>
+<div class="logo">🌙📖</div>
+<h1>Dua ve Sure Dünyam</h1>
+<p>Kur'an'dan duaları ve sureleri birlikte öğrenelim!</p>
 </header>
 
 <div class="container">
 
 <div class="welcome">
-    <strong>🤍 Hoş geldin!</strong>
-    <p>Bir başlığa dokun ve öğrenmeye başlayalım.</p>
+<strong>🤍 Hoş geldin!</strong>
+<p>Bir başlığa dokun, istediğin dua veya sureyi seç.</p>
 </div>
 
-<!-- DUALAR -->
+<div class="tools">
 
-<button class="main-button dua" type="button"
-onclick="toggleList('duaList')">
+<button class="tool search" onclick="toggleSearch">
+🔎 Ara
+</button>
 
-    <span class="icon">🤲</span>
-    <span>50 Dua</span>
-    <span class="arrow">⌄</span>
+<button class="tool fav" onclick="showFavorites()">
+⭐ Favoriler <span id="favCount">0</span>
+</button>
 
+<button class="tool learn" onclick="showLearned()">
+🏆 Öğrendiklerim <span id="learnCount">0</span>
+</button>
+
+<button class="tool dark" onclick="toggleDark()">
+🌙 Gece Modu
+</button>
+
+<button class="tool quiz" onclick="startQuiz()">
+🧠 Mini Quiz
+</button>
+
+</div>
+
+<div id="searchPanel" class="searchPanel">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Dua veya sure ara..."
+>
+
+<div id="searchResults"></div>
+
+</div>
+
+
+<button class="main dua" onclick="toggleList('duaList')">
+<span>🤲</span>
+<span>50 Kur'an Duası</span>
+<span class="arrow">⌄</span>
 </button>
 
 <div id="duaList" class="list"></div>
 
 
-<!-- SURELER -->
-
-<button class="main-button sure" type="button"
-onclick="toggleList('sureList')">
-
-    <span class="icon">📖</span>
-    <span>50 Sure</span>
-    <span class="arrow">⌄</span>
-
+<button class="main sure" onclick="toggleList('sureList')">
+<span>📖</span>
+<span>50 Sure</span>
+<span class="arrow">⌄</span>
 </button>
 
 <div id="sureList" class="list"></div>
 
 
-<!-- İÇERİK -->
-
 <div id="content" class="content">
 
-    <button class="back" type="button"
-    onclick="closeContent()">
-        ← Listeye dön
-    </button>
+<button class="back" onclick="closeContent()">
+← Listeye dön
+</button>
 
-    <h2 id="contentTitle">İçerik</h2>
+<h2 id="title"></h2>
 
-    <span class="label reading-label">
-        📣 Okunuşu
-    </span>
+<div id="actions" class="actions"></div>
 
-    <div id="contentReading" class="reading"></div>
+<span class="label readingLabel">
+📣 Okunuşu
+</span>
 
-    <span class="label meal-label">
-        💚 Türkçe Meali
-    </span>
+<div id="reading" class="reading"></div>
 
-    <div id="contentMeal" class="meal"></div>
+<span class="label mealLabel">
+💚 Türkçe Meali
+</span>
 
-    <div id="contentReference" class="reference"></div>
+<div id="meal" class="meal"></div>
+
+<div id="audioBox" class="audioBox"></div>
+
+<div id="reference" class="reference"></div>
 
 </div>
 
 
 <div class="note">
-    🌱 Duaları ve sureleri kolayca okuyup öğrenmek için hazırlandı.
-    <br><br>
-    🤲 Dualarda okunuş, Türkçe anlam ve kaynak bilgisi bulunur.
-    <br>
-    📖 Surelerde Türkçe okunuş ve Türkçe meal bulunur.
+
+🌱 Bu uygulamadaki dualar doğrudan Kur'an'da yer alan dua ayetlerinden seçilmiştir.
+
+<br><br>
+
+📖 Surelerde Arapça metin gösterilmez; Türkçe okunuş ve Türkçe meal gösterilir.
+
 </div>
 
 </div>
@@ -315,54 +437,101 @@ onclick="toggleList('sureList')">
 <script>
 
 /* ==================================================
-   YARDIMCI FONKSİYONLAR
+   AYARLAR
 ================================================== */
 
-function escapeHTML(text){
+const API="https://idamedya.org/api/v1";
 
-    return String(text ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+let favorites=
+JSON.parse(
+localStorage.getItem("duaSureFavorites")||"[]"
+);
+
+let learned=
+JSON.parse(
+localStorage.getItem("duaSureLearned")||"[]"
+);
+
+let currentSpeech="";
+
+
+/* ==================================================
+   YARDIMCI
+================================================== */
+
+function esc(text){
+
+return String(text??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
 
 }
 
 
 function toggleList(id){
 
-    const list=document.getElementById(id);
+const el=document.getElementById(id);
 
-    list.style.display =
-        list.style.display==="block"
-        ? "none"
-        : "block";
+el.style.display=
+el.style.display==="block"
+?"none"
+:"block";
+
 }
 
 
 function openContent(){
 
-    const content=document.getElementById("content");
+const el=document.getElementById("content");
 
-    content.style.display="block";
+el.style.display="block";
 
-    content.scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-    });
+el.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
 }
 
 
 function closeContent(){
 
-    document.getElementById("content")
-    .style.display="none";
+document.getElementById("content")
+.style.display="none";
 
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
+stopSpeaking();
+
+}
+
+
+function save(){
+
+localStorage.setItem(
+"duaSureFavorites",
+JSON.stringify(favorites)
+);
+
+localStorage.setItem(
+"duaSureLearned",
+JSON.stringify(learned)
+);
+
+updateCounts();
+
+}
+
+
+function updateCounts(){
+
+document.getElementById("favCount")
+.textContent=favorites.length;
+
+document.getElementById("learnCount")
+.textContent=learned.length;
+
 }
 
 
@@ -426,784 +595,965 @@ const sureler=[
 ];
 
 
-/* SURELERİ LİSTELE */
+/* ==================================================
+   50 KUR'AN DUASI
+   sure + ayet üzerinden alınır
+================================================== */
+
+const dualar=[
+
+["Âdem ve Havva'nın Duası",7,23],
+["İbrahim ve İsmail'in Duası",2,127],
+["Teslimiyet Duası",2,128],
+["Tevbe Duası",2,129],
+["Rabbena Âtinâ",2,201],
+["Sabır Duası",2,250],
+["Bağışlanma Duası",2,286],
+["Kalplerimizi Eğriltme Duası",3,8],
+["Kıyamet Günü Duası",3,9],
+["İman Duası",3,16],
+["Mülkün Sahibi Allah'a Dua",3,26],
+["Gece Gündüz Allah'ı Tespih Edenlerin Duası",3,27],
+["Meryem'in Annesinin Duası",3,35],
+["Zekeriya'nın Evlat Duası",3,38],
+["Zekeriya'nın İşaret Duası",3,41],
+["Havarilerin İman Duası",3,53],
+["Havarilerin Yardım Duası",3,147],
+["Allah'ın Yaratışını Düşünenlerin Duası",3,191],
+["Cehennem Azabından Korunma",3,192],
+["Günahların Bağışlanması Duası",3,193],
+["Günahların Örtülmesi Duası",3,194],
+["Kâfirlerden Korunma Duası",7,47],
+["Hak ile Hüküm Duası",7,89],
+["Sabır ve Müslüman Ölme Duası",7,126],
+["Tevekkül Duası",10,85],
+["Fitneden Korunma Duası",10,86],
+["Hz. Nuh'un Duası",11,47],
+["Hz. Yusuf'un Dua ve Sığınışı",12,33],
+["Mekke'nin Güvenliği Duası",14,35],
+["Aile İçin Dua",14,37],
+["Allah'ın Bilmesi Üzerine Dua",14,38],
+["Namazı Dosdoğru Kılma Duası",14,40],
+["Anne Baba ve Müminler İçin Dua",14,41],
+["Anne Babaya Merhamet Duası",17,24],
+["Ashab-ı Kehf'in Duası",18,10],
+["Hz. Meryem'in Babasız Çocuğu İçin Dua",19,4],
+["İlim Duası",20,114],
+["Hz. Eyyûb'un Şifa Duası",21,83],
+["Hz. Yûnus'un Duası",21,87],
+["Yolculuk ve Konaklama Duası",23,29],
+["Şeytanın Vesvesesinden Korunma",23,97],
+["Cehennemden Korunma Duası",25,65],
+["Aileyi Göz Aydınlığı Kılma Duası",25,74],
+["Hz. İbrahim'in Hikmet Duası",26,83],
+["Güzel Bir Anılma Duası",26,84],
+["Cennet Mirası Duası",26,85],
+["Hz. Süleyman'ın Şükür Duası",27,19],
+["Hz. Musa'nın Tövbe Duası",28,16],
+["Hz. Musa'nın Hayır Duası",28,24]
+
+];
+
+
+/* ==================================================
+   SURE LİSTESİ
+================================================== */
 
 function loadSurahs(){
 
-    const list=
-        document.getElementById("sureList");
+const list=document.getElementById("sureList");
 
-    list.innerHTML="";
+list.innerHTML="";
 
-    sureler.forEach(function(name,index){
+sureler.forEach(function(name,index){
 
-        const button=
-            document.createElement("button");
+const b=document.createElement("button");
 
-        button.className="item";
-        button.type="button";
+b.className="item";
 
-        button.innerHTML=
-            '<span class="number">'+
-            (index+1)+
-            '.</span> 📖 '+
-            escapeHTML(name)+
-            ' Suresi';
+b.innerHTML=
+'<span class="num">'+
+(index+1)+
+'.</span> 📖 '+
+esc(name)+
+' Suresi';
 
-        button.onclick=function(){
+b.onclick=function(){
 
-            showSurah(
-                index+1,
-                name
-            );
+showSurah(index+1,name);
 
-        };
+};
 
-        list.appendChild(button);
+list.appendChild(b);
 
-    });
-}
-
-
-/* SURE İÇERİĞİ */
-
-async function showSurah(number,name){
-
-    openContent();
-
-    document.getElementById("contentTitle")
-    .innerHTML=
-        "📖 "+
-        escapeHTML(name)+
-        " Suresi";
-
-
-    document.getElementById("contentReading")
-    .innerHTML=
-        '<div class="loading">'+
-        '📣 Okunuş hazırlanıyor...'+
-        '</div>';
-
-
-    document.getElementById("contentMeal")
-    .innerHTML=
-        '<div class="loading">'+
-        '💚 Türkçe meal hazırlanıyor...'+
-        '</div>';
-
-
-    document.getElementById("contentReference")
-    .innerHTML=
-        "📚 Kaynak: Kur'an API / Diyanet İşleri Yeni Meali";
-
-
-    try{
-
-        const url=
-        "https://www.kuran-meali.com.tr/api/v1/surahs/"
-        +number+
-        "?translations=diyanetisleriyeni"
-        +"&transcription=1"
-        +"&arabic=0"
-        +"&all=1";
-
-
-        const response=
-            await fetch(url);
-
-
-        if(!response.ok){
-            throw new Error();
-        }
-
-
-        const result=
-            await response.json();
-
-
-        const data=
-            result.data ||
-            result;
-
-
-        const verses=
-            data.verses ||
-            data.ayahs ||
-            data.ayetler ||
-            [];
-
-
-        let readingHTML="";
-        let mealHTML="";
-
-
-        verses.forEach(function(verse,index){
-
-            const reading=
-                verse.transcription ||
-                verse.transliteration ||
-                verse.reading ||
-                "";
-
-
-            let meal="";
-
-
-            if(Array.isArray(verse.translations)){
-
-                const tr=
-                    verse.translations.find(
-                        function(item){
-
-                            return (
-                                item.slug ===
-                                "diyanetisleriyeni"
-                                ||
-                                item.name ===
-                                "Diyanet İşleri Yeni"
-                            );
-
-                        }
-                    );
-
-                if(tr){
-                    meal=
-                        tr.text ||
-                        tr.translation ||
-                        "";
-                }
-            }
-
-
-            meal=
-                meal ||
-                verse.translation ||
-                verse.meal ||
-                verse.turkish ||
-                "";
-
-
-            const ayetNo=
-                verse.numberInSurah ||
-                verse.number ||
-                index+1;
-
-
-            readingHTML +=
-
-                '<div class="ayah">'+
-
-                '<span class="number">'+
-                ayetNo+
-                '.</span> '+
-
-                escapeHTML(reading)+
-
-                '</div>';
-
-
-            mealHTML +=
-
-                '<div class="ayah">'+
-
-                '<span class="number">'+
-                ayetNo+
-                '.</span> '+
-
-                escapeHTML(meal)+
-
-                '</div>';
-
-        });
-
-
-        document.getElementById(
-            "contentReading"
-        ).innerHTML=
-            readingHTML ||
-            '<div class="error">'+
-            'Okunuş bilgisi bulunamadı.'+
-            '</div>';
-
-
-        document.getElementById(
-            "contentMeal"
-        ).innerHTML=
-            mealHTML ||
-            '<div class="error">'+
-            'Türkçe meal bulunamadı.'+
-            '</div>';
-
-
-    }catch(error){
-
-        document.getElementById(
-            "contentReading"
-        ).innerHTML=
-            '<div class="error">'+
-            '📣 Bu surenin okunuşu şu anda yüklenemedi.'+
-            '</div>';
-
-
-        document.getElementById(
-            "contentMeal"
-        ).innerHTML=
-            '<div class="error">'+
-            '💚 Bu surenin meali şu anda yüklenemedi.'+
-            '</div>';
-
-    }
+});
 
 }
 
 
 /* ==================================================
-   50 DUA
+   DUA LİSTESİ
 ================================================== */
 
-const dualar=[
+function loadDuas(){
 
-{
-name:"Sübhaneke Duası",
-reading:"Sübhâneke Allâhümme ve bihamdik. Ve tebârekesmük. Ve teâlâ ceddük. Ve celle senâük. Ve lâ ilâhe ğayruk.",
-meaning:"Allah'ım! Seni eksikliklerden uzak tutar, Sana hamd ederim. Adın mübarektir. Şanın yücedir. Övgün uludur. Senden başka ilâh yoktur.",
-source:"Namaz içinde okunan dua"
-},
+const list=document.getElementById("duaList");
 
-{
-name:"Tahiyyat Duası",
-reading:"Ettehiyyâtü lillâhi vessalavâtü vettayyibât. Esselâmü aleyke eyyühennebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
-meaning:"Bütün hürmetler, ibadetler ve güzel sözler Allah'a aittir. Ey Peygamber! Allah'ın selâmı, rahmeti ve bereketi senin üzerine olsun. Selâm bizim ve Allah'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilâh yoktur ve Muhammed O'nun kulu ve elçisidir.",
-source:"Namazda oturuş duası"
-},
+list.innerHTML="";
 
-{
-name:"Salli Duası",
-reading:"Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
-meaning:"Allah'ım! Muhammed'e ve Muhammed'in ailesine rahmet eyle. İbrâhim'e ve ailesine rahmet ettiğin gibi. Şüphesiz Sen övülmeye lâyık ve şanı yücesin.",
-source:"Namazda okunan dua"
-},
+dualar.forEach(function(d,index){
 
-{
-name:"Bârik Duası",
-reading:"Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
-meaning:"Allah'ım! Muhammed'i ve ailesini bereketlendir. İbrâhim'i ve ailesini bereketlendirdiğin gibi. Şüphesiz Sen övülmeye lâyık ve şanı yücesin.",
-source:"Namazda okunan dua"
-},
+const b=document.createElement("button");
 
-{
-name:"Rabbena Âtinâ",
-reading:"Rabbenâ âtinâ fiddünyâ haseneten ve filâhireti haseneten ve kınâ azâbennâr.",
-meaning:"Rabbimiz! Bize dünyada iyilik ver, âhirette de iyilik ver ve bizi ateşin azabından koru.",
-source:"Kur'an, Bakara 2/201"
-},
+b.className="item";
 
-{
-name:"Rabbenağfir Lî",
-reading:"Rabbenâğfir lî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb.",
-meaning:"Rabbimiz! Hesabın kurulacağı gün beni, anne babamı ve bütün müminleri bağışla.",
-source:"Kur'an, İbrâhîm 14/41"
-},
+b.innerHTML=
+'<span class="num">'+
+(index+1)+
+'.</span> 🤲 '+
+esc(d[0]);
 
-{
-name:"Kunut 1",
-reading:"Allâhümme innâ nesteînüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyk. Ve nüsnî aleykel-hayra küllehû. Neşküruke ve lâ nekfürük. Ve nahleu ve netrükü men yefcürük.",
-meaning:"Allah'ım! Senden yardım ister, Senden bağışlanma diler ve Senden doğru yolu göstermeni isteriz. Sana inanır ve Sana tövbe ederiz. Sana güveniriz. Bütün hayırlarla Seni överiz. Sana şükreder, nankörlük etmeyiz. Sana karşı gelenlerden uzaklaşırız.",
-source:"Kunut duası"
-},
+b.onclick=function(){
 
-{
-name:"Kunut 2",
-reading:"Allâhümme iyyâke na'büdü ve leke nusallî ve nescüd. Ve ileyke nes'â ve nahfid. Ve nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bilküffâri mülhık.",
-meaning:"Allah'ım! Yalnız Sana kulluk eder, Senin için namaz kılar ve secde ederiz. Sana doğru koşar ve Sana hizmet ederiz. Rahmetini umar, azabından korkarız. Şüphesiz azabın inkârcılara ulaşacaktır.",
-source:"Kunut duası"
-},
+showDua(index);
 
-{
-name:"Seyyidü'l-İstiğfar",
-reading:"Allâhümme ente Rabbî lâ ilâhe illâ ente. Halaktenî ve ene abdük. Ve ene alâ ahdike ve va'dike mesteta'tü. Eûzü bike min şerri mâ sana'tü. Ebûü leke bi-ni'metike aleyye ve ebûü bi-zenbî. Fağfir lî fe innehû lâ yağfiru'z-zünûbe illâ ente.",
-meaning:"Allah'ım! Sen benim Rabbimsin. Senden başka ilâh yoktur. Beni Sen yarattın ve ben Senin kulunum. Gücüm yettiğince Sana verdiğim sözdeyim. Yaptıklarımın kötülüğünden Sana sığınırım. Bana verdiğin nimetleri ve günahımı kabul ederim. Beni bağışla; günahları Senden başka bağışlayan yoktur.",
-source:"Buhârî, Deavât, 2"
-},
+};
 
-{
-name:"Sabah Duası",
-reading:"Allâhümme bike asbahnâ ve bike emseynâ ve bike nahyâ ve bike nemûtü ve ileyken-nüşûr.",
-meaning:"Allah'ım! Senin yardımınla sabahladık, Senin yardımınla akşamladık. Senin yardımınla yaşar ve Senin yardımınla ölürüz. Dönüş Sanadır.",
-source:"Sabah ve akşam duaları"
-},
+list.appendChild(b);
 
-{
-name:"Akşam Duası",
-reading:"Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileyken-nüşûr.",
-meaning:"Allah'ım! Senin yardımınla akşamladık, Senin yardımınla sabahladık. Senin yardımınla yaşar ve Senin yardımınla ölürüz. Dönüş Sanadır.",
-source:"Sabah ve akşam duaları"
-},
+});
 
-{
-name:"Yemek Öncesi",
-reading:"Bismillâh.",
-meaning:"Allah'ın adıyla.",
-source:"Yemek öncesi besmele"
-},
+}
 
-{
-name:"Yemek Sonrası",
-reading:"Elhamdülillâhillezî et'amenâ ve sekânâ ve cealenâ minel-müslimîn.",
-meaning:"Bizi yediren, içiren ve bizi Müslümanlardan kılan Allah'a hamdolsun.",
-source:"Ebû Dâvûd, Et'ime"
-},
 
-{
-name:"Evden Çıkarken",
-reading:"Bismillâhi tevekkeltü alallâh. Lâ havle ve lâ kuvvete illâ billâh.",
-meaning:"Allah'ın adıyla. Allah'a güvendim. Güç ve kuvvet yalnız Allah'tandır.",
-source:"Ebû Dâvûd, Edeb"
-},
+/* ==================================================
+   AYET VERİSİ
+================================================== */
 
-{
-name:"Eve Girerken",
-reading:"Bismillâhi ve lecnâ ve bismillâhi haracnâ ve alallâhi Rabbinâ tevekkel-nâ.",
-meaning:"Allah'ın adıyla girdik, Allah'ın adıyla çıktık ve Rabbimiz Allah'a güvendik.",
-source:"Ebû Dâvûd, Edeb"
-},
+async function getAyah(sure,ayet){
 
-{
-name:"Tuvalete Girerken",
-reading:"Allâhümme innî eûzü bike minel-hubsi vel-habâis.",
-meaning:"Allah'ım! Kötü ve pis şeylerden Sana sığınırım.",
-source:"Buhârî, Vudû"
-},
+const response=
+await fetch(
+API+
+"/ayet/"+
+sure+
+"/"+
+ayet
+);
 
-{
-name:"Tuvaletten Çıkarken",
-reading:"Ğufrânek.",
-meaning:"Allah'ım, bağışlamanı dilerim.",
-source:"Ebû Dâvûd, Tahâret"
-},
+if(!response.ok){
 
-{
-name:"Mescide Girerken",
-reading:"Allâhümmeftah lî ebvâbe rahmetik.",
-meaning:"Allah'ım! Bana rahmetinin kapılarını aç.",
-source:"Müslim, Salât"
-},
+throw new Error("Ayet alınamadı");
 
-{
-name:"Mescitten Çıkarken",
-reading:"Allâhümme innî es'elüke min fadlik.",
-meaning:"Allah'ım! Senden lütfunu isterim.",
-source:"Müslim, Salât"
-},
+}
 
-{
-name:"Abdestten Sonra",
-reading:"Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh. Ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
-meaning:"Şahitlik ederim ki Allah'tan başka ilâh yoktur, O tektir ve ortağı yoktur. Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim.",
-source:"Müslim, Tahâret"
-},
+const result=
+await response.json();
 
-{
-name:"Yatarken",
-reading:"Bismikellâhümme emûtü ve ahyâ.",
-meaning:"Allah'ım! Senin adınla ölür ve Senin adınla dirilirim.",
-source:"Buhârî, Deavât"
-},
+return result.data||result;
 
-{
-name:"Uyanınca",
-reading:"Elhamdülillâhillezî ahyânâ ba'de mâ emâtenâ ve ileyhin-nüşûr.",
-meaning:"Bizi öldürdükten sonra tekrar hayata kavuşturan Allah'a hamdolsun. Dönüş O'nadır.",
-source:"Buhârî, Deavât"
-},
+}
 
-{
-name:"Yolculuk Duası",
-reading:"Sübhânellezî sahhara lenâ hâzâ ve mâ künnâ lehû mukrinîn. Ve innâ ilâ Rabbinâ le-münkalibûn.",
-meaning:"Bunu bizim hizmetimize veren Allah'ı eksikliklerden uzak tutarım. Yoksa biz buna güç yetiremezdik. Şüphesiz Rabbimize döneceğiz.",
-source:"Kur'an, Zuhruf 43/13-14"
-},
 
-{
-name:"Sıkıntı Anında",
-reading:"Lâ ilâhe illâllâhül-azîmül-halîm. Lâ ilâhe illâllâhü Rabbül-arşil-azîm. Lâ ilâhe illâllâhü Rabbüs-semâvâti ve Rabbül-ardı ve Rabbül-arşil-kerîm.",
-meaning:"Azamet ve hilim sahibi Allah'tan başka ilâh yoktur. Büyük Arş'ın Rabbi Allah'tan başka ilâh yoktur. Göklerin, yerin ve yüce Arş'ın Rabbi Allah'tan başka ilâh yoktur.",
-source:"Buhârî ve Müslim"
-},
+/* ==================================================
+   DUA GÖSTER
+================================================== */
 
-{
-name:"Tevekkül Duası",
-reading:"Hasbiyallâhü ve ni'mel-vekîl.",
-meaning:"Allah bana yeter. O ne güzel vekildir.",
-source:"Kur'an, Âl-i İmrân 3/173"
-},
+async function showDua(index){
 
-{
-name:"Güç ve Yardım",
-reading:"Lâ havle ve lâ kuvvete illâ billâh.",
-meaning:"Güç ve kuvvet yalnız Allah'tandır.",
-source:"Buhârî ve Müslim"
-},
+const d=dualar[index];
 
-{
-name:"İlim Duası",
-reading:"Rabbi zidnî ilmen.",
-meaning:"Rabbim! İlmimi artır.",
-source:"Kur'an, Tâ-Hâ 20/114"
-},
+if(!d)return;
 
-{
-name:"Kalbi Açma Duası",
-reading:"Rabbishrah lî sadrî. Ve yessir lî emrî. Vahlul ukdeten min lisânî yefkahû kavlî.",
-meaning:"Rabbim! Göğsümü genişlet. İşimi kolaylaştır. Dilimdeki düğümü çöz ki sözümü anlayabilsinler.",
-source:"Kur'an, Tâ-Hâ 20/25-28"
-},
+openContent();
 
-{
-name:"Anne Baba İçin",
-reading:"Rabbiğfir lî ve li-vâlideyye verhamhumâ kemâ rabbeyânî sağîrâ.",
-meaning:"Rabbim! Beni ve anne babamı bağışla ve onlar beni küçükken yetiştirdikleri gibi Sen de onlara merhamet et.",
-source:"Kur'an, İsrâ 17/24"
-},
+document.getElementById("title")
+.textContent=
+"🤲 "+d[0];
 
-{
-name:"İyilik Duası",
-reading:"Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrete a'yünin vec'alnâ lil-müttakîne imâmâ.",
-meaning:"Rabbimiz! Bize eşlerimizden ve çocuklarımızdan göz aydınlığı ver ve bizi Allah'a karşı sorumluluk bilinci taşıyanlara örnek kıl.",
-source:"Kur'an, Furkân 25/74"
-},
+document.getElementById("reading")
+.innerHTML=
+'<div class="loading">📣 Okunuş hazırlanıyor...</div>';
 
-{
-name:"Bağışlanma Duası",
-reading:"Rabbenâ zalemnâ enfusenâ ve illem tağfir lenâ ve terhamnâ le-nekûnenne minel-hâsirîn.",
-meaning:"Rabbimiz! Biz kendimize haksızlık ettik. Eğer bizi bağışlamaz ve bize merhamet etmezsen mutlaka kaybedenlerden oluruz.",
-source:"Kur'an, A'râf 7/23"
-},
+document.getElementById("meal")
+.innerHTML=
+'<div class="loading">💚 Meal hazırlanıyor...</div>';
 
-{
-name:"Kalbin Doğruluğu",
-reading:"Rabbenâ lâ tüziğ kulûbenâ ba'de iz hedeytenâ ve heb lenâ mil ledünke rahmeh.",
-meaning:"Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi eğriltme. Bize katından rahmet bağışla.",
-source:"Kur'an, Âl-i İmrân 3/8"
-},
+document.getElementById("audioBox")
+.innerHTML="";
 
-{
-name:"Sabır Duası",
-reading:"Rabbenâ efriğ aleynâ sabran ve teveffenâ müslimîn.",
-meaning:"Rabbimiz! Üzerimize sabır yağdır ve canımızı Müslüman olarak al.",
-source:"Kur'an, A'râf 7/126"
-},
+document.getElementById("reference")
+.textContent=
+"📚 Kaynak: Kur'an-ı Kerîm — "+
+d[1]+". sûre, "+d[2]+". ayet";
 
-{
-name:"Yardım Duası",
-reading:"Rabbenâ efrığ aleynâ sabran ve sebbit akdâmenâ vensurnâ alel-kavmil-kâfirîn.",
-meaning:"Rabbimiz! Üzerimize sabır yağdır, ayaklarımızı sağlamlaştır ve inkârcı topluluğa karşı bize yardım et.",
-source:"Kur'an, Bakara 2/250"
-},
+renderActions(
+"dua-"+index
+);
 
-{
-name:"Nur Duası",
-reading:"Rabbenâ etmim lenâ nûrenâ vağfir lenâ inneke alâ külli şey'in kadîr.",
-meaning:"Rabbimiz! Nurumuzu tamamla ve bizi bağışla. Şüphesiz Sen her şeye gücü yetensin.",
-source:"Kur'an, Tahrîm 66/8"
-},
+try{
 
-{
-name:"Kabul Duası",
-reading:"Rabbenâ tekabbel minnâ inneke entes-semî'ul-alîm.",
-meaning:"Rabbimiz! Bizden kabul et. Şüphesiz Sen işitensin, bilensin.",
-source:"Kur'an, Bakara 2/127"
-},
+const data=
+await getAyah(d[1],d[2]);
 
-{
-name:"Salih Evlat Duası",
-reading:"Rabbi heb lî min ledünke zürriyyeten tayyibeh. İnneke semî'ud-duâ.",
-meaning:"Rabbim! Bana katından temiz ve hayırlı bir nesil bağışla. Şüphesiz Sen duayı işitensin.",
-source:"Kur'an, Âl-i İmrân 3/38"
-},
+const reading=
+data.okunus||
+data.okunusu||
+data.transcription||
+data.reading||
+"";
 
-{
-name:"Şifa Duası",
-reading:"Rabbi innî messeniyed-durru ve ente erhamür-râhimîn.",
-meaning:"Rabbim! Bana sıkıntı dokundu. Sen merhametlilerin en merhametlisisin.",
-source:"Kur'an, Enbiyâ 21/83"
-},
+const meal=
+data.meal||
+data.turkce||
+data.translation||
+"";
 
-{
-name:"Rızık ve Hayır Duası",
-reading:"Rabbi innî limâ enzelte ileyye min hayrin fakîr.",
-meaning:"Rabbim! Bana göndereceğin her türlü hayra muhtacım.",
-source:"Kur'an, Kasas 28/24"
-},
+document.getElementById("reading")
+.textContent=
+reading;
 
-{
-name:"İyilikte Yardım",
-reading:"Rabbi evzi'nî en eşkura ni'metekelletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâh.",
-meaning:"Rabbim! Bana ve anne babama verdiğin nimete şükretmemi ve razı olacağın güzel işler yapmamı sağla.",
-source:"Kur'an, Neml 27/19"
-},
+document.getElementById("meal")
+.textContent=
+meal;
 
-{
-name:"Tövbe Duası",
-reading:"Rabbi innî zalemtü nefsî fağfir lî.",
-meaning:"Rabbim! Ben kendime haksızlık ettim; beni bağışla.",
-source:"Kur'an, Kasas 28/16"
-},
+currentSpeech=reading;
 
-{
-name:"Dünya ve Âhiret Duası",
-reading:"Rabbenâ âtinâ fiddünyâ haseneten ve filâhireti haseneten ve kınâ azâbennâr.",
-meaning:"Rabbimiz! Bize dünyada iyilik, âhirette iyilik ver ve bizi ateşin azabından koru.",
-source:"Kur'an, Bakara 2/201"
-},
+showAudio(
+data.ses||
+data.audio||
+data.audio_url||
+""
+);
 
-{
-name:"Hidayet Duası",
-reading:"İhdinas-sırâtal-müstakîm.",
-meaning:"Bizi dosdoğru yola ilet.",
-source:"Kur'an, Fâtiha 1/6"
-},
+}catch(error){
 
-{
-name:"Şükür Duası",
-reading:"Rabbi evzi'nî en eşkura ni'metekelletî en'amte aleyye.",
-meaning:"Rabbim! Bana verdiğin nimete şükretmem için bana yardım et.",
-source:"Kur'an, Neml 27/19"
-},
+document.getElementById("reading")
+.innerHTML=
+'<div class="error">'+
+"📣 Okunuş yüklenemedi."+
+"</div>";
 
-{
-name:"Kötülükten Korunma",
-reading:"Rabbi eûzü bike min hemezâtiş-şeyâtîn. Ve eûzü bike Rabbi en yahdurûn.",
-meaning:"Rabbim! Şeytanların vesveselerinden Sana sığınırım. Onların yanımda bulunmalarından da Sana sığınırım.",
-source:"Kur'an, Mü'minûn 23/97-98"
-},
+document.getElementById("meal")
+.innerHTML=
+'<div class="error">'+
+"💚 Meal yüklenemedi."+
+"</div>";
 
-{
-name:"Kalbin Temizliği",
-reading:"Rabbenâğfir lenâ ve li-ihvâninellezîne sebekûnâ bil-îmâni ve lâ tec'al fî kulûbinâ ğillen lillezîne âmenû.",
-meaning:"Rabbimiz! Bizi ve bizden önce iman etmiş kardeşlerimizi bağışla. Kalplerimizde iman edenlere karşı kötü bir duygu bırakma.",
-source:"Kur'an, Haşr 59/10"
-},
+}
+
+}
 
-{
-name:"Günah ve Hata Duası",
-reading:"Rabbenâ lâ tüâhiznâ in nesînâ ev ahta'nâ.",
-meaning:"Rabbimiz! Unutur veya hata edersek bizi sorumlu tutma.",
-source:"Kur'an, Bakara 2/286"
-},
 
-{
-name:"Güç Yetmeyen Yük",
-reading:"Rabbenâ ve lâ tahmil aleynâ isran kemâ hameltehû alellezîne min kablinâ.",
-meaning:"Rabbimiz! Bizden öncekilere yüklediğin gibi bize de ağır bir yük yükleme.",
-source:"Kur'an, Bakara 2/286"
-},
+/* ==================================================
+   SURE GÖSTER
+================================================== */
+
+async function showSurah(number,name){
 
-{
-name:"Affedilme Duası",
-reading:"Rabbenâğfir lenâ ve rhamnâ veğfir lenâ ve erhamnâ.",
-meaning:"Rabbimiz! Bizi bağışla, bize merhamet et ve bizi affet.",
-source:"Kur'an'dan dua anlamı"
-},
+openContent();
 
-{
-name:"Tevbe ve Rahmet",
-reading:"Rabbiğfir verham ve ente hayrur-râhimîn.",
-meaning:"Rabbim! Bağışla ve merhamet et. Sen merhametlilerin en hayırlısısın.",
-source:"Kur'an, Mü'minûn 23/118"
-},
+document.getElementById("title")
+.textContent=
+"📖 "+name+" Suresi";
 
-{
-name:"Kalbe Huzur",
-reading:"Allâhümme innî es'elüke selâmeten fid-dîn ve âfiyeten fil-cesed.",
-meaning:"Allah'ım! Dinimde sağlamlık ve bedenimde sağlık ve esenlik isterim.",
-source:"Dua ve zikir kaynakları"
-},
+document.getElementById("reading")
+.innerHTML=
+'<div class="loading">📣 Okunuş hazırlanıyor...</div>';
 
-{
-name:"Kötü Ahlaktan Korunma",
-reading:"Allâhümme innî eûzü bike min münkerâtil-ahlâki vel-a'mâli vel-ehvâ.",
-meaning:"Allah'ım! Kötü ahlaktan, kötü işlerden ve kötü arzuların peşine düşmekten Sana sığınırım.",
-source:"Tirmizî, Deavât"
-},
+document.getElementById("meal")
+.innerHTML=
+'<div class="loading">💚 Meal hazırlanıyor...</div>';
 
-{
-name:"Faydalı İlim",
-reading:"Allâhümme innî es'elüke ilmen nâfi'an ve rızkan tayyiben ve amelen mütekabbelâ.",
-meaning:"Allah'ım! Senden faydalı ilim, temiz ve helâl rızık ve kabul edilmiş güzel amel isterim.",
-source:"İbn Mâce, İkâmetü's-Salât"
-},
+document.getElementById("audioBox")
+.innerHTML="";
 
-{
-name:"Hayırlı İşler",
-reading:"Allâhümme a'inni alâ zikrike ve şükrike ve hüsn-i ibâdetik.",
-meaning:"Allah'ım! Seni anmam, Sana şükretmem ve Sana güzelce kulluk etmem için bana yardım et.",
-source:"Ebû Dâvûd, Salât"
-},
+document.getElementById("reference")
+.textContent=
+"📚 Kaynak: Kur'an-ı Kerîm — İdame Medya Kur'an API";
 
-{
-name:"Allah'tan Af ve Esenlik",
-reading:"Allâhümme innî es'elükel-afve vel-âfiye fid-dünyâ vel-âhireh.",
-meaning:"Allah'ım! Senden dünya ve âhirette af ve esenlik isterim.",
-source:"Ebû Dâvûd, Edeb"
-},
+renderActions(
+"sure-"+number
+);
 
-{
-name:"Kötü Sonuçtan Korunma",
-reading:"Allâhümme innî eûzü bike min sû'il-kadâ ve şemâtetil-a'dâ.",
-meaning:"Allah'ım! Kötü hükümden ve düşmanların sevinmesinden Sana sığınırım.",
-source:"Buhârî ve Müslim"
-},
+try{
 
-{
-name:"Cennet Duası",
-reading:"Allâhümme innî es'elükel-cennete ve eûzü bike minennâr.",
-meaning:"Allah'ım! Senden cenneti ister, ateşten Sana sığınırım.",
-source:"Ebû Dâvûd"
-},
+const response=
+await fetch(
+API+"/sure/"+number
+);
 
-{
-name:"Kalplerin Sabitliği",
-reading:"Yâ mukallibel-kulûb, sebbit kalbî alâ dînik.",
-meaning:"Ey kalpleri değiştiren Allah'ım! Kalbimi dinin üzere sabit kıl.",
-source:"Tirmizî"
-},
+if(!response.ok){
 
-{
-name:"Güzel Ahlâk",
-reading:"Allâhümme innî es'elüke husnel-huluki kemâ es'elüke husnel-hılk.",
-meaning:"Allah'ım! Güzel ahlâkı istediğim gibi güzel yaratılışı da Senden isterim.",
-source:"Müslim'deki dua rivayetleri"
-},
+throw new Error();
 
-{
-name:"Korunma Duası",
-reading:"Eûzü bi-kelimâtillâhit-tâmmâti min şerri mâ halak.",
-meaning:"Allah'ın eksiksiz ve mükemmel kelimelerine, yarattığı şeylerin şerrinden sığınırım.",
-source:"Müslim, Zikir"
-},
+}
 
-{
-name:"Şükür ve Hamd",
-reading:"Elhamdülillâhi alâ külli hâl.",
-meaning:"Her durumda Allah'a hamdolsun.",
-source:"Dua ve zikir"
-},
+const result=
+await response.json();
+
+const data=
+result.data||result;
+
+const verses=
+data.ayetler||
+data.verses||
+data.ayahs||
+[];
+
+let readingHTML="";
+let mealHTML="";
+let audioURL="";
+
+verses.forEach(function(v,i){
+
+const reading=
+v.okunus||
+v.okunusu||
+v.transcription||
+v.reading||
+"";
+
+const meal=
+v.meal||
+v.translation||
+v.turkce||
+"";
+
+const n=
+v.no||
+v.number||
+v.numberInSurah||
+i+1;
+
+readingHTML+=
+'<div class="ayah">'+
+'<span class="num">'+
+n+
+'.</span> '+
+esc(reading)+
+'</div>';
+
+mealHTML+=
+'<div class="ayah">'+
+'<span class="num">'+
+n+
+'.</span> '+
+esc(meal)+
+'</div>';
+
+if(!audioURL){
+
+audioURL=
+v.ses||
+v.audio||
+v.audio_url||
+"";
+
+}
+
+});
+
+document.getElementById("reading")
+.innerHTML=
+readingHTML||
+'<div class="error">Okunuş bulunamadı.</div>';
+
+document.getElementById("meal")
+.innerHTML=
+mealHTML||
+'<div class="error">Meal bulunamadı.</div>';
+
+currentSpeech=
+document.getElementById("reading").innerText;
+
+showAudio(audioURL);
+
+}catch(error){
+
+document.getElementById("reading")
+.innerHTML=
+'<div class="error">📣 Okunuş yüklenemedi.</div>';
+
+document.getElementById("meal")
+.innerHTML=
+'<div class="error">💚 Meal yüklenemedi.</div>';
+
+}
+
+}
+
+
+/* ==================================================
+   SES
+================================================== */
+
+function showAudio(url){
+
+const box=
+document.getElementById("audioBox");
+
+box.innerHTML="";
+
+if(!url){
+
+return;
+
+}
+
+const audio=
+document.createElement("audio");
+
+audio.controls=true;
+
+audio.src=url;
+
+box.appendChild(audio);
+
+}
+
+
+function listen(){
+
+if(!currentSpeech){
+
+return;
+
+}
+
+if(!("speechSynthesis" in window)){
+
+alert(
+"Bu cihaz sesli okumayı desteklemiyor."
+);
+
+return;
+
+}
+
+stopSpeaking();
+
+const speech=
+new SpeechSynthesisUtterance(
+currentSpeech
+);
+
+speech.lang="tr-TR";
+
+speech.rate=.78;
+
+speech.pitch=1;
+
+speechSynthesis.speak(speech);
+
+}
+
+
+function stopSpeaking(){
+
+if("speechSynthesis" in window){
+
+speechSynthesis.cancel();
+
+}
+
+}
+
+
+/* ==================================================
+   İÇERİK BUTONLARI
+================================================== */
+
+function renderActions(id){
+
+const box=
+document.getElementById("actions");
+
+const fav=
+favorites.includes(id);
+
+const done=
+learned.includes(id);
+
+box.innerHTML=`
+
+<button
+class="action listen"
+onclick="listen()">
+🔊 Dinle
+</button>
+
+<button
+class="action favorite"
+onclick="toggleFavorite('${id}')">
+${fav?"💖 Favorilerde":"⭐ Favoriye Ekle"}
+</button>
+
+<button
+class="action learned"
+onclick="toggleLearned('${id}')">
+${done?"🏆 Öğrenildi":"📚 Öğrendim"}
+</button>
+
+<button
+class="action stop"
+onclick="stopSpeaking()">
+⏹️ Durdur
+</button>
+
+`;
+
+}
+
+
+/* ==================================================
+   FAVORİ
+================================================== */
+
+function toggleFavorite(id){
+
+if(favorites.includes(id)){
+
+favorites=
+favorites.filter(
+x=>x!==id
+);
+
+}else{
+
+favorites.push(id);
+
+}
+
+save();
+
+}
+
+
+function showFavorites(){
+
+openContent();
+
+document.getElementById("title")
+.textContent="⭐ Favorilerim";
+
+document.getElementById("actions")
+.innerHTML="";
+
+document.getElementById("meal")
+.innerHTML="";
+
+document.getElementById("audioBox")
+.innerHTML="";
+
+let html="";
+
+favorites.forEach(function(id){
+
+if(id.startsWith("dua-")){
+
+const i=
+Number(id.split("-")[1]);
+
+const d=dualar[i];
+
+if(d){
+
+html+=
+'<button class="item" onclick="showDua('+
+i+
+')">🤲 '+
+esc(d[0])+
+'</button>';
+
+}
+
+}else{
+
+const n=
+Number(id.split("-")[1]);
+
+const name=
+sureler[n-1];
+
+if(name){
+
+html+=
+'<button class="item" onclick="showSurah('+
+n+
+',\''+
+name.replace(/'/g,"\\'")+
+'\')">📖 '+
+n+
+'. '+
+esc(name)+
+' Suresi</button>';
+
+}
+
+}
+
+});
+
+document.getElementById("reading")
+.innerHTML=
+html||
+'<div class="loading">Henüz favorin yok. ❤️</div>';
+
+document.getElementById("reference")
+.textContent=
+"⭐ Favorilerin bu cihazda saklanır.";
+
+}
+
+
+/* ==================================================
+   ÖĞRENİLENLER
+================================================== */
+
+function toggleLearned(id){
+
+if(learned.includes(id)){
+
+learned=
+learned.filter(
+x=>x!==id
+);
+
+}else{
+
+learned.push(id);
+
+}
+
+save();
+
+}
+
+
+function showLearned(){
+
+openContent();
+
+document.getElementById("title")
+.textContent="🏆 Öğrendiklerim";
+
+document.getElementById("actions")
+.innerHTML="";
+
+document.getElementById("meal")
+.innerHTML="";
+
+document.getElementById("audioBox")
+.innerHTML="";
+
+let html="";
+
+learned.forEach(function(id){
+
+if(id.startsWith("dua-")){
+
+const i=
+Number(id.split("-")[1]);
+
+const d=dualar[i];
+
+if(d){
+
+html+=
+'<button class="item" onclick="showDua('+
+i+
+')">🏆 🤲 '+
+esc(d[0])+
+'</button>';
+
+}
+
+}else{
+
+const n=
+Number(id.split("-")[1]);
+
+const name=
+sureler[n-1];
+
+if(name){
+
+html+=
+'<button class="item" onclick="showSurah('+
+n+
+',\''+
+name.replace(/'/g,"\\'")+
+'\')">🏆 📖 '+
+n+
+'. '+
+esc(name)+
+' Suresi</button>';
+
+}
+
+}
+
+});
+
+document.getElementById("reading")
+.innerHTML=
+html||
+'<div class="loading">Henüz öğrendiğin bir içerik yok.</div>';
+
+document.getElementById("reference")
+.textContent=
+"🏆 Öğrendiklerin bu cihazda saklanır.";
+
+}
+
+
+/* ==================================================
+   ARAMA
+================================================== */
+
+function toggleSearch(){
+
+const panel=
+document.getElementById("searchPanel");
+
+panel.style.display=
+panel.style.display==="block"
+?"none"
+:"block";
+
+if(panel.style.display==="block"){
+
+document.getElementById("searchInput")
+.focus();
+
+}
+
+}
+
+
+document.getElementById("searchInput")
+.addEventListener(
+"input",
+function(){
+
+const q=
+this.value
+.toLocaleLowerCase("tr-TR")
+.trim();
+
+const result=
+document.getElementById("searchResults");
+
+result.innerHTML="";
+
+if(!q){
+
+return;
+
+}
+
+dualar.forEach(function(d,i){
+
+if(
+d[0]
+.toLocaleLowerCase("tr-TR")
+.includes(q)
+){
+
+const b=
+document.createElement("button");
+
+b.className="item";
+
+b.textContent=
+"🤲 "+d[0];
+
+b.onclick=
+()=>showDua(i);
+
+result.appendChild(b);
+
+}
+
+});
+
+
+sureler.forEach(function(name,i){
+
+if(
+name
+.toLocaleLowerCase("tr-TR")
+.includes(q)
+){
+
+const b=
+document.createElement("button");
+
+b.className="item";
+
+b.textContent=
+"📖 "+(i+1)+". "+name+" Suresi";
+
+b.onclick=
+()=>showSurah(i+1,name);
+
+result.appendChild(b);
+
+}
+
+});
+
+
+if(!result.children.length){
+
+result.innerHTML=
+'<div class="loading">🔎 Sonuç bulunamadı.</div>';
+
+}
+
+}
+);
+
+
+/* ==================================================
+   GECE MODU
+================================================== */
+
+function toggleDark(){
+
+document.body.classList.toggle(
+"darkMode"
+);
+
+localStorage.setItem(
+"duaSureDark",
+document.body.classList.contains("darkMode")
+?"1"
+:"0"
+);
+
+}
+
+
+if(
+localStorage.getItem("duaSureDark")==="1"
+){
+
+document.body.classList.add("darkMode");
+
+}
+
+
+/* ==================================================
+   QUIZ
+================================================== */
+
+function startQuiz(){
+
+openContent();
+
+document.getElementById("title")
+.textContent="🧠 Mini Quiz";
+
+document.getElementById("actions")
+.innerHTML="";
+
+document.getElementById("meal")
+.innerHTML="";
+
+document.getElementById("audioBox")
+.innerHTML="";
+
+const questions=[
 
 {
-name:"Salavat",
-reading:"Allâhümme salli ve sellim alâ seyyidinâ Muhammed.",
-meaning:"Allah'ım! Efendimiz Muhammed'e rahmet ve selâm eyle.",
-source:"Salavat"
+q:"Fâtiha Suresi kaç ayettir?",
+a:["5","7","10"],
+c:1
 },
 
 {
-name:"Hayırlı Eş ve Aile",
-reading:"Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrete a'yünin.",
-meaning:"Rabbimiz! Eşlerimizi ve çocuklarımızı bizim için göz aydınlığı kıl.",
-source:"Kur'an, Furkân 25/74"
+q:"Kur'an'da kaç sure vardır?",
+a:["100","114","120"],
+c:1
 },
 
 {
-name:"Âhirette Rahmet",
-reading:"Rabbenâ âtinâ min ledünke rahmeten ve heyyi' lenâ min emrinâ reşedâ.",
-meaning:"Rabbimiz! Bize katından rahmet ver ve işimizi doğru bir sonuca ulaştır.",
-source:"Kur'an, Kehf 18/10"
+q:"Kur'an'daki ilk sure hangisidir?",
+a:["Fâtiha","İhlâs","Nâs"],
+c:0
 },
 
 {
-name:"Doğru Karar",
-reading:"Rabbişrah lî sadrî ve yessir lî emrî.",
-meaning:"Rabbim! Göğsümü genişlet ve işimi kolaylaştır.",
-source:"Kur'an, Tâ-Hâ 20/25-26"
+q:"Rabbena Âtinâ duası hangi surededir?",
+a:["Bakara","Fâtiha","Kehf"],
+c:0
 },
 
 {
-name:"Anne Babaya Merhamet",
-reading:"Rabbi rhamhumâ kemâ rabbeyânî sağîrâ.",
-meaning:"Rabbim! Onlar beni küçükken yetiştirdikleri gibi Sen de onlara merhamet et.",
-source:"Kur'an, İsrâ 17/24"
+q:"Hz. Yûnus'un duası hangi surededir?",
+a:["Enbiyâ","Nâs","Mâide"],
+c:0
 }
 
 ];
 
+const q=
+questions[
+Math.floor(
+Math.random()*questions.length
+)
+];
 
-/* DUALARI LİSTELE */
+let html=
+'<div style="font-size:20px;font-weight:800;margin-bottom:14px">'+
+esc(q.q)+
+'</div>';
 
-function loadDuas(){
+q.a.forEach(function(answer,i){
 
-    const list=
-        document.getElementById("duaList");
+html+=
+'<button class="quizAnswer" onclick="answerQuiz(this,'+
+i+','+
+q.c+
+')">'+
+esc(answer)+
+'</button>';
 
-    list.innerHTML="";
+});
 
-    dualar.forEach(function(dua,index){
+document.getElementById("reading")
+.innerHTML=html;
 
-        const button=
-            document.createElement("button");
-
-        button.className="item";
-        button.type="button";
-
-        button.innerHTML=
-            '<span class="number">'+
-            (index+1)+
-            '.</span> 🤲 '+
-            escapeHTML(dua.name);
-
-        button.onclick=function(){
-
-            showDua(index);
-
-        };
-
-        list.appendChild(button);
-
-    });
+document.getElementById("reference")
+.textContent=
+"🌟 Cevabını seç!";
 
 }
 
 
-/* DUA GÖSTER */
+function answerQuiz(button,selected,correct){
 
-function showDua(index){
+if(selected===correct){
 
-    const dua=dualar[index];
+button.style.background=
+"#e9f7ef";
 
-    if(!dua){
-        return;
-    }
+button.textContent=
+"✅ "+button.textContent+
+" — Doğru!";
 
-    openContent();
+}else{
 
-    document.getElementById(
-        "contentTitle"
-    ).innerHTML=
-        "🤲 "+
-        escapeHTML(dua.name);
+button.style.background=
+"#fff0f3";
 
+button.textContent=
+"❌ "+button.textContent+
+" — Tekrar dene!";
 
-    document.getElementById(
-        "contentReading"
-    ).innerHTML=
-        escapeHTML(
-            dua.reading
-        ).replace(/\n/g,"<br>");
-
-
-    document.getElementById(
-        "contentMeal"
-    ).innerHTML=
-        escapeHTML(
-            dua.meaning
-        ).replace(/\n/g,"<br>");
-
-
-    document.getElementById(
-        "contentReference"
-    ).innerHTML=
-        "📚 Kaynak: "+
-        escapeHTML(dua.source);
+}
 
 }
 
@@ -1213,7 +1563,10 @@ function showDua(index){
 ================================================== */
 
 loadDuas();
+
 loadSurahs();
+
+updateCounts();
 
 </script>
 
