@@ -688,7 +688,257 @@ function closeContent(id) {
     });
 
 }
+/* ===== 50 SURE SISTEMI ===== */
 
+const sureAdlari = [
+    "Fâtiha",
+    "Bakara",
+    "Âl-i İmrân",
+    "Nisâ",
+    "Mâide",
+    "En'âm",
+    "A'râf",
+    "Enfâl",
+    "Tevbe",
+    "Yûnus",
+    "Hûd",
+    "Yûsuf",
+    "Ra'd",
+    "İbrâhîm",
+    "Hicr",
+    "Nahl",
+    "İsrâ",
+    "Kehf",
+    "Meryem",
+    "Tâ-Hâ",
+    "Enbiyâ",
+    "Hac",
+    "Mü'minûn",
+    "Nûr",
+    "Furkân",
+    "Şuarâ",
+    "Neml",
+    "Kasas",
+    "Ankebût",
+    "Rûm",
+    "Lokmân",
+    "Secde",
+    "Ahzâb",
+    "Sebe'",
+    "Fâtır",
+    "Yâsîn",
+    "Sâffât",
+    "Sâd",
+    "Zümer",
+    "Mü'min",
+    "Fussilet",
+    "Şûrâ",
+    "Zuhruf",
+    "Duhân",
+    "Câsiye",
+    "Ahkâf",
+    "Muhammed",
+    "Fetih",
+    "Hucurât",
+    "Kâf"
+];
+
+
+/* 50 SUREYI LISTELE */
+
+function loadSurahs() {
+
+    const list =
+        document.getElementById("sureList");
+
+    list.innerHTML = "";
+
+    sureAdlari.forEach(function(ad, index) {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "item";
+
+        button.type = "button";
+
+        button.innerHTML =
+            '<span class="number">' +
+            (index + 1) +
+            '.</span> 📖 ' +
+            escapeHTML(ad) +
+            ' Suresi';
+
+        button.onclick = function() {
+
+            showSurah(
+                index + 1,
+                ad
+            );
+
+        };
+
+        list.appendChild(button);
+
+    });
+
+}
+
+
+/* SEÇILEN SUREYI GETIR */
+
+async function showSurah(number, name) {
+
+    openContent();
+
+    document.getElementById("title").innerHTML =
+        "📖 " + escapeHTML(name) + " Suresi";
+
+    document.getElementById("reading").innerHTML =
+        '<div class="loading">' +
+        '📣 Okunuş hazırlanıyor...' +
+        '</div>';
+
+    document.getElementById("meal").innerHTML =
+        '<div class="loading">' +
+        '💚 Türkçe meal hazırlanıyor...' +
+        '</div>';
+
+    document.getElementById("reference").innerHTML =
+        "📚 Kaynak: İdame Medya Kur'an API";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "https://idamedya.org/api/v1/sure/" +
+                number
+            );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Sure alınamadı."
+            );
+
+        }
+
+        const result =
+            await response.json();
+
+        const data =
+            result.data || result;
+
+        const ayetler =
+            data.ayetler ||
+            data.verses ||
+            data.ayahs ||
+            [];
+
+        let okunuşHTML = "";
+
+        let mealHTML = "";
+
+
+        ayetler.forEach(
+            function(ayet, index) {
+
+                const okunuş =
+                    ayet.okunus ||
+                    ayet.okunusu ||
+                    ayet.transcription ||
+                    ayet.reading ||
+                    "";
+
+                const meal =
+                    ayet.meal ||
+                    ayet.turkce ||
+                    ayet.translation ||
+                    "";
+
+                okunuşHTML +=
+
+                    '<div class="ayah">' +
+
+                    '<span class="number">' +
+
+                    (index + 1) +
+
+                    '.</span> ' +
+
+                    escapeHTML(okunuş) +
+
+                    '</div>';
+
+
+                mealHTML +=
+
+                    '<div class="ayah">' +
+
+                    '<span class="number">' +
+
+                    (index + 1) +
+
+                    '.</span> ' +
+
+                    escapeHTML(meal) +
+
+                    '</div>';
+
+            }
+        );
+
+
+        document.getElementById(
+            "reading"
+        ).innerHTML =
+
+            okunuşHTML ||
+
+            '<div class="error">' +
+            'Okunuş bulunamadı.' +
+            '</div>';
+
+
+        document.getElementById(
+            "meal"
+        ).innerHTML =
+
+            mealHTML ||
+
+            '<div class="error">' +
+            'Türkçe meal bulunamadı.' +
+            '</div>';
+
+
+    } catch (error) {
+
+        document.getElementById(
+            "reading"
+        ).innerHTML =
+
+            '<div class="error">' +
+            '📣 Okunuş yüklenemedi.' +
+            '</div>';
+
+
+        document.getElementById(
+            "meal"
+        ).innerHTML =
+
+            '<div class="error">' +
+            '💚 Türkçe meal yüklenemedi.' +
+            '</div>';
+
+    }
+
+}
+
+
+/* YENI SURE LISTESINI HEMEN ÇALIŞTIR */
+
+loadSurahs();
 </script>
 
 
