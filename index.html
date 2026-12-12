@@ -4,9 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dua & Sure Rehberi</title>
+<title>Dua & Sure Dünyam</title>
 
 <style>
+
+:root {
+    --green: #3f7d65;
+    --dark-green: #2f654f;
+    --cream: #fffaf0;
+    --mint: #e9f7ef;
+    --blue: #eaf3ff;
+    --yellow: #fff1b8;
+    --pink: #fff0f3;
+    --text: #263238;
+    --border: #dce8df;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -14,288 +27,612 @@
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #f5f1e8;
-    color: #2d2d2d;
+    background: var(--cream);
+    color: var(--text);
 }
 
+/* ÜST BAŞLIK */
+
 header {
-    background: #315c4a;
+    background: linear-gradient(180deg, #4d9277, #3f7d65);
     color: white;
     text-align: center;
-    padding: 28px 15px;
+    padding: 28px 18px 30px;
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+}
+
+.logo {
+    font-size: 42px;
+    margin-bottom: 5px;
 }
 
 header h1 {
     margin: 0;
     font-size: 30px;
+    line-height: 1.2;
 }
 
 header p {
-    margin: 8px 0 0;
-    opacity: 0.9;
+    margin: 9px 0 0;
+    font-size: 17px;
 }
 
+/* ANA ALAN */
+
 .container {
-    max-width: 700px;
+    max-width: 720px;
     margin: auto;
-    padding: 20px;
+    padding: 22px 16px 40px;
 }
+
+/* HOŞ GELDİN */
+
+.welcome {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.welcome strong {
+    font-size: 20px;
+    color: var(--dark-green);
+}
+
+.welcome p {
+    margin: 7px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ANA BUTONLAR */
 
 .main-button {
     width: 100%;
     border: none;
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
-    font-size: 20px;
-    font-weight: bold;
-    background: white;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 24px;
+    padding: 19px 20px;
+    margin: 10px 0;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text);
     cursor: pointer;
-    text-align: left;
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    box-shadow: 0 5px 14px rgba(49,101,79,0.10);
 }
 
-.main-button span {
-    float: right;
+.main-button.dua {
+    background: var(--mint);
 }
+
+.main-button.sure {
+    background: var(--blue);
+}
+
+.main-button .icon {
+    font-size: 30px;
+}
+
+.main-button .arrow {
+    margin-left: auto;
+    font-size: 24px;
+    color: var(--dark-green);
+}
+
+/* LİSTELER */
 
 .list {
     display: none;
-    margin-bottom: 18px;
+    padding: 2px 2px 8px;
 }
 
 .item {
+    width: 100%;
+    border: 2px solid var(--border);
     background: white;
+    border-radius: 18px;
     padding: 16px;
     margin: 8px 0;
-    border-radius: 12px;
+
+    font-size: 18px;
+    font-weight: 700;
+    text-align: left;
+
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    min-height: 58px;
+
+    box-shadow: 0 3px 9px rgba(0,0,0,0.05);
 }
 
-.item:hover {
-    background: #fafafa;
-}
+/* İÇERİK */
 
 .content {
     display: none;
+
     background: white;
-    border-radius: 16px;
-    padding: 20px;
-    margin-top: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
+    border: 2px solid var(--border);
+    border-radius: 24px;
 
-.content h2 {
-    margin-top: 0;
-    color: #315c4a;
-}
+    padding: 21px;
+    margin-top: 16px;
 
-.arabic {
-    direction: rtl;
-    text-align: right;
-    font-size: 27px;
-    line-height: 2;
-    margin: 20px 0;
-}
-
-.meal-title {
-    font-weight: bold;
-    color: #315c4a;
-    margin-top: 20px;
-}
-
-.meal {
-    line-height: 1.8;
-    font-size: 17px;
+    box-shadow: 0 5px 14px rgba(0,0,0,0.06);
 }
 
 .back {
-    display: inline-block;
-    margin-bottom: 15px;
-    color: #315c4a;
-    font-weight: bold;
+    border: none;
+    background: var(--yellow);
+    border-radius: 14px;
+
+    padding: 11px 14px;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    color: var(--text);
     cursor: pointer;
 }
+
+.content h2 {
+    font-size: 25px;
+    margin: 18px 0 8px;
+    color: var(--dark-green);
+}
+
+/* BAŞLIKLAR */
+
+.label {
+    display: inline-block;
+
+    border-radius: 12px;
+    padding: 7px 11px;
+
+    font-weight: 800;
+    font-size: 15px;
+
+    margin-top: 8px;
+}
+
+.reading-label {
+    background: var(--blue);
+}
+
+.meal-label {
+    background: var(--mint);
+}
+
+/* OKUNUŞ */
+
+.reading {
+    font-size: 23px;
+    line-height: 1.8;
+
+    margin: 12px 0 22px;
+}
+
+/* MEAL */
+
+.meal {
+    font-size: 18px;
+    line-height: 1.75;
+
+    margin-top: 10px;
+}
+
+/* ALT BİLGİ */
+
+.note {
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border-radius: 15px;
+
+    background: var(--pink);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* TELEFON */
+
+@media (max-width: 420px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .reading {
+        font-size: 21px;
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
 
+
 <header>
-    <h1>📖 Dua & Sure Rehberi</h1>
-    <p>Dualar ve Sureler</p>
+
+    <div class="logo">
+        🌙📖
+    </div>
+
+    <h1>
+        Dua & Sure Dünyam
+    </h1>
+
+    <p>
+        Güzel duaları ve sureleri birlikte öğrenelim!
+    </p>
+
 </header>
+
 
 <div class="container">
 
-    <button class="main-button" onclick="toggleList('duaList')">
-        🤲 Dualar
-        <span>⌄</span>
+
+    <div class="welcome">
+
+        <strong>
+            🤍 Hoş geldin!
+        </strong>
+
+        <p>
+            Bir başlığa dokun, sonra istediğin dua veya sureyi seç.
+        </p>
+
+    </div>
+
+
+    <!-- DUALAR -->
+
+    <button
+        class="main-button dua"
+        type="button"
+        onclick="toggleList('duaList')">
+
+        <span class="icon">
+            🤲
+        </span>
+
+        <span>
+            Dualar
+        </span>
+
+        <span class="arrow">
+            ⌄
+        </span>
+
     </button>
+
 
     <div id="duaList" class="list">
 
-        <div class="item" onclick="showContent('dua1')">
-            Sabah Duası
-        </div>
 
-        <div class="item" onclick="showContent('dua2')">
-            Şükür Duası
-        </div>
+        <button
+            class="item"
+            type="button"
+            onclick="showContent('dua1')">
+
+            🌞 Sabah Duası
+
+        </button>
+
+
+        <button
+            class="item"
+            type="button"
+            onclick="showContent('dua2')">
+
+            💚 Şükür Duası
+
+        </button>
+
 
     </div>
 
 
-    <button class="main-button" onclick="toggleList('sureList')">
-        📖 Sureler
-        <span>⌄</span>
+
+    <!-- SURELER -->
+
+    <button
+        class="main-button sure"
+        type="button"
+        onclick="toggleList('sureList')">
+
+        <span class="icon">
+            📖
+        </span>
+
+        <span>
+            Sureler
+        </span>
+
+        <span class="arrow">
+            ⌄
+        </span>
+
     </button>
+
 
     <div id="sureList" class="list">
 
-        <div class="item" onclick="showContent('sure1')">
-            Fâtiha Suresi
-        </div>
 
-        <div class="item" onclick="showContent('sure2')">
-            İhlâs Suresi
-        </div>
+        <button
+            class="item"
+            type="button"
+            onclick="showContent('sure1')">
+
+            ⭐ Fâtiha Suresi
+
+        </button>
+
+
+        <button
+            class="item"
+            type="button"
+            onclick="showContent('sure2')">
+
+            🌟 İhlâs Suresi
+
+        </button>
+
 
     </div>
+
 
 
     <!-- SABAH DUASI -->
 
     <div id="dua1" class="content">
 
-        <div class="back" onclick="closeContent('dua1')">
+        <button
+            class="back"
+            type="button"
+            onclick="closeContent('dua1')">
+
             ← Listeye dön
+
+        </button>
+
+
+        <h2>
+            🌞 Sabah Duası
+        </h2>
+
+
+        <span class="label reading-label">
+            📣 Okunuşu
+        </span>
+
+
+        <div class="reading">
+
+            Allahümme bike asbahnâ ve bike emseynâ.
+
         </div>
 
-        <h2>Sabah Duası</h2>
 
-        <div class="arabic">
-            اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا
-        </div>
+        <span class="label meal-label">
+            💚 Türkçe Meali
+        </span>
 
-        <div class="meal-title">
-            Türkçe Meali
-        </div>
 
         <div class="meal">
+
             Allah'ım! Senin yardımınla sabahladık,
             Senin yardımınla akşamladık.
+
         </div>
 
     </div>
+
 
 
     <!-- ŞÜKÜR DUASI -->
 
     <div id="dua2" class="content">
 
-        <div class="back" onclick="closeContent('dua2')">
+        <button
+            class="back"
+            type="button"
+            onclick="closeContent('dua2')">
+
             ← Listeye dön
+
+        </button>
+
+
+        <h2>
+            💚 Şükür Duası
+        </h2>
+
+
+        <span class="label reading-label">
+            📣 Okunuşu
+        </span>
+
+
+        <div class="reading">
+
+            Elhamdü lillâhi rabbil âlemîn.
+
         </div>
 
-        <h2>Şükür Duası</h2>
 
-        <div class="arabic">
-            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
-        </div>
+        <span class="label meal-label">
+            💚 Türkçe Meali
+        </span>
 
-        <div class="meal-title">
-            Türkçe Meali
-        </div>
 
         <div class="meal">
+
             Hamd, âlemlerin Rabbi olan Allah'a mahsustur.
+
         </div>
 
     </div>
+
 
 
     <!-- FATIHA -->
 
     <div id="sure1" class="content">
 
-        <div class="back" onclick="closeContent('sure1')">
+        <button
+            class="back"
+            type="button"
+            onclick="closeContent('sure1')">
+
             ← Listeye dön
+
+        </button>
+
+
+        <h2>
+            ⭐ Fâtiha Suresi
+        </h2>
+
+
+        <span class="label reading-label">
+            📣 Okunuşu
+        </span>
+
+
+        <div class="reading">
+
+            Bismillâhirrahmânirrahîm.<br>
+
+            Elhamdü lillâhi rabbil âlemîn.<br>
+
+            Errahmânirrahîm.<br>
+
+            Mâliki yevmiddîn.<br>
+
+            İyyâke na'büdü ve iyyâke nesteîn.<br>
+
+            İhdinas-sırâtal-müstakîm.<br>
+
+            Sırâtallezîne en'amte aleyhim,
+            gayril-mağdûbi aleyhim ve leddâllîn.
+
         </div>
 
-        <h2>Fâtiha Suresi</h2>
 
-        <div class="arabic">
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            <br>
-            الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
-            <br>
-            الرَّحْمَٰنِ الرَّحِيمِ
-            <br>
-            مَالِكِ يَوْمِ الدِّينِ
-            <br>
-            إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
-            <br>
-            اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
-            <br>
-            صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ
-            <br>
-            غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
-        </div>
+        <span class="label meal-label">
+            💚 Türkçe Meali
+        </span>
 
-        <div class="meal-title">
-            Türkçe Meali
-        </div>
 
         <div class="meal">
+
             Rahmân ve Rahîm olan Allah'ın adıyla.
+
             Hamd, âlemlerin Rabbi Allah'a mahsustur.
+
             O, Rahmân'dır, Rahîm'dir.
+
             Din gününün sahibidir.
-            Yalnız Sana kulluk eder ve yalnız Senden yardım dileriz.
+
+            Yalnız Sana kulluk eder ve yalnız Senden
+            yardım dileriz.
+
             Bizi dosdoğru yola ilet.
+
             Kendilerine nimet verdiklerinin yoluna;
             gazaba uğrayanların ve sapmışların yoluna değil.
+
         </div>
 
     </div>
+
 
 
     <!-- IHLAS -->
 
     <div id="sure2" class="content">
 
-        <div class="back" onclick="closeContent('sure2')">
+        <button
+            class="back"
+            type="button"
+            onclick="closeContent('sure2')">
+
             ← Listeye dön
+
+        </button>
+
+
+        <h2>
+            🌟 İhlâs Suresi
+        </h2>
+
+
+        <span class="label reading-label">
+            📣 Okunuşu
+        </span>
+
+
+        <div class="reading">
+
+            Kul hüvallâhü ehad.<br>
+
+            Allâhüssamed.<br>
+
+            Lem yelid ve lem yûled.<br>
+
+            Ve lem yekün lehû küfüven ehad.
+
         </div>
 
-        <h2>İhlâs Suresi</h2>
 
-        <div class="arabic">
-            قُلْ هُوَ اللَّهُ أَحَدٌ
-            <br>
-            اللَّهُ الصَّمَدُ
-            <br>
-            لَمْ يَلِدْ وَلَمْ يُولَدْ
-            <br>
-            وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ
-        </div>
+        <span class="label meal-label">
+            💚 Türkçe Meali
+        </span>
 
-        <div class="meal-title">
-            Türkçe Meali
-        </div>
 
         <div class="meal">
+
             De ki: O Allah birdir.
+
             Allah Samed'dir.
+
             O doğurmamış ve doğmamıştır.
+
             Hiçbir şey O'na denk değildir.
+
         </div>
 
     </div>
 
+
+
+    <div class="note">
+
+        🌱 Bu uygulamada duaları ve sureleri
+        kolayca okuyup öğrenebileceğiz.
+
+        <br><br>
+
+        Bir sonraki aşamada 50 dua ve 50 sure
+        eklenecek.
+
+    </div>
+
+
 </div>
+
 
 
 <script>
@@ -305,25 +642,39 @@ function toggleList(id) {
     const list = document.getElementById(id);
 
     if (list.style.display === "block") {
+
         list.style.display = "none";
+
     } else {
+
         list.style.display = "block";
+
     }
+
 }
 
 
 function showContent(id) {
 
-    document.querySelectorAll(".content").forEach(function(content) {
-        content.style.display = "none";
+    document
+        .querySelectorAll(".content")
+        .forEach(function(el) {
+
+            el.style.display = "none";
+
+        });
+
+
+    const el = document.getElementById(id);
+
+    el.style.display = "block";
+
+
+    el.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
 
-    document.getElementById(id).style.display = "block";
-
-    window.scrollTo({
-        top: document.getElementById(id).offsetTop - 20,
-        behavior: "smooth"
-    });
 }
 
 
@@ -335,9 +686,11 @@ function closeContent(id) {
         top: 0,
         behavior: "smooth"
     });
+
 }
 
 </script>
+
 
 </body>
 </html>
